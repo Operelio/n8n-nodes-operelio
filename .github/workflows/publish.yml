@@ -1,0 +1,34 @@
+# Publishes @operelio/n8n-nodes-operelio to npm with a provenance statement when a
+# version tag (such as 0.1.0) is pushed. n8n verifies only community nodes
+# published this way. From n8n's starter repository (n8n-io/n8n-nodes-starter).
+#
+# This file only runs in the public Operelio/n8n-nodes-operelio repository, where it
+# sits at .github/workflows/publish.yml. Operelio's own repository keeps it
+# under integrations/n8n, where GitHub Actions never reads it.
+#
+# npm signs in through Trusted Publishing (GitHub's OIDC token), set once on
+# npmjs.com for this repository and this file, so no npm token is stored.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - "*.*.*"
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+      - run: npm ci
+      - name: Release
+        run: npm run release

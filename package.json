@@ -1,0 +1,57 @@
+{
+  "name": "@operelio/n8n-nodes-operelio",
+  "version": "0.1.0",
+  "description": "Operelio nodes for n8n: start a workflow on an Operelio event, send a lead to a trail, find leads by email.",
+  "keywords": [
+    "n8n-community-node-package",
+    "operelio",
+    "lead routing",
+    "crm"
+  ],
+  "license": "MIT",
+  "homepage": "https://operelio.com/integrations",
+  "author": {
+    "name": "Operelio",
+    "email": "support@operelio.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Operelio/n8n-nodes-operelio.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease",
+    "typecheck": "tsc --noEmit"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/OperelioApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Operelio/Operelio.node.js",
+      "dist/nodes/OperelioTrigger/OperelioTrigger.node.js"
+    ],
+    "strict": true
+  },
+  "devDependencies": {
+    "@types/express": "5.0.0",
+    "@types/node": "22.10.2",
+    "n8n-workflow": "3.6.1",
+    "typescript": "5.9.3",
+    "@n8n/node-cli": "1.5.1",
+    "eslint": "9.39.4"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
