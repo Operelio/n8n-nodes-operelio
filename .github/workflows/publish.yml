@@ -6,8 +6,13 @@
 # sits at .github/workflows/publish.yml. Operelio's own repository keeps it
 # under integrations/n8n, where GitHub Actions never reads it.
 #
-# npm signs in through Trusted Publishing (GitHub's OIDC token), set once on
-# npmjs.com for this repository and this file, so no npm token is stored.
+# npm signs in one of two ways. Normally through Trusted Publishing (GitHub's OIDC
+# token), set on npmjs.com for this repository and this file, with no npm token
+# stored. npm can only add a Trusted Publisher to a package that already exists,
+# so the first publish uses a short-lived granular token instead, saved as the
+# repository secret NPM_TOKEN and deleted straight after. When NPM_TOKEN is unset
+# the Release step skips it and npm uses Trusted Publishing. Either way the
+# package carries a provenance statement, since GitHub signs that, not npm.
 
 name: Publish
 
@@ -31,4 +36,10 @@ jobs:
           cache: "npm"
       - run: npm ci
       - name: Release
-        run: npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          fi
+          npm run release
