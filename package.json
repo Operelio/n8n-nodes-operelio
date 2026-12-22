@@ -1,6 +1,6 @@
 {
   "name": "@operelio/n8n-nodes-operelio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Operelio nodes for n8n: start a workflow on an Operelio event, send a lead to a trail, find leads by email.",
   "keywords": [
     "n8n-community-node-package",

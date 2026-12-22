@@ -7,7 +7,10 @@ Two n8n nodes for [Operelio](https://operelio.com), which runs inbound leads thr
 
 ## Install
 
-On a self-hosted n8n, go to **Settings**, **Community nodes**, **Install**, and enter `@operelio/n8n-nodes-operelio`. See n8n's guide to [installing community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
+<!-- Remove this paragraph once n8n verifies the node. -->
+By default, n8n only installs community nodes it has verified, and it has not verified this one yet. On a self-hosted n8n, set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` until n8n verifies the node, or **Install** does not show.
+
+On a self-hosted n8n, go to **Instance settings**, **Community nodes**, **Install**, and enter `@operelio/n8n-nodes-operelio`. See n8n's guide to [installing community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
 
 ## Credentials
 
